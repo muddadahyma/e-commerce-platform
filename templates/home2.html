@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MyShop — Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <!-- Inline svg file or <img src="assets/logo.svg"> -->
+                <img src="assets/logo.svg" alt="MyShop logo">
+            </div>
+
+
+            <div class="search-bar">
+                <form id="search-form" class="search-input-wrap" action="/search" method="get">
+                    <select class="search-category" name="category">
+                        <option>All</option>
+                        <option>Electronics</option>
+                        <option>Books</option>
+                        <option>Clothing</option>
+                    </select>
+                    <input id="search-input" name="q" class="search-input" placeholder="Search MyShop" autocomplete="off">
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
+                <div id="search-suggestions" style="position:absolute; background:white; border:1px solid #e6e9ef; width:60%; display:none; margin-top:8px; border-radius:6px; overflow:hidden; z-index:60;"></div>
+            </div>
+            <div class="header-actions">
+                <a href="login.html" class="btn">Hello, Sign in</a><br>
+                <a href="signup.html" class="btn">Sign up</a><br>
+                <a href="cart.html" class="cart btn">Cart <span id="cart-count" class="cart-badge">0</span></a><br>
+                <button id="menu-toggle" class="btn">☰</button>
+            </div>
+        </div>
+
+
+        <nav class="primary-nav">
+            <div class="container nav-inner">
+                <a href="#">All</a><br>
+                <a href="#">Today's Deals</a><br>
+                <a href="#">Customer Service</a><br>
+                <a href="#">Gift Cards</a><br>
+                <a href="contact.html">Contact</a><br>
+                <a href="about.html">About</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="card">
+                <h2>Shop deals</h2>
+                <div class="product-grid">
+                    <div class="product">
+                        <img src="https://via.placeholder.com/300x180.png?text=Product+1" alt="product">
+                        <div class="title">Product 1</div>
+                        <div class="price">₹1,299.00</div>
+                    </div>
+                    <div class="product">
+                        <img src="https://via.placeholder.com/300x180.png?text=Product+2" alt="product">
+                        <div class="title">Product 2</div>
+                        <div class="price">₹2,499.00</div>
+                    </div>
+                    <div class="product">
+                        <img src="https://via.placeholder.com/300x180.png?text=Product+3" alt="product">
+                        <div class="title">Product 3</div>
+                        <div class="price">₹899.00</div>
+                    </div>
+                </div>
+            </div>
+
+
+            <aside class="card">
+                <h3>Top picks</h3>
+                <p class="muted">Curated recommendations for you</p>
+                <ul style="margin-top:12px; list-style:none;">
+                    <li class="muted">• Trending electronics</li>
+                    <li class="muted">• Best sellers in books</li>
+                    <li class="muted">• Deals under ₹999</li>
+                </ul>
+            </aside>
+            </div>
+            </section>
+            <section style="margin-top:18px;">
+                <div class="card">
+                    <h3>Recommended for you</h3>
+                    <div class="product-grid" style="margin-top:12px;">
+                        <!-- more products -->
+                        <div class="product">
+                            <img src="https://via.placeholder.com/300x180.png?text=Product+4" alt="product">
+                            <div class="title">Product 4</div>
+                            <div class="price">₹349.00</div>
+                        </div>
+                        <div class="product">
+                            <img src="https://via.placeholder.com/300x180.png?text=Product+5" alt="product">
+                            <div class="title">Product 5</div>
+                            <div class="price">₹3,999.00</div>
+                        </div>
+                        <div class="product">
+                            <img src="https://via.placeholder.com/300x180.png?text=Product+6" alt="product">
+                            <div class="title">Product 6</div>
+                            <div class="price">₹749.00</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+    </main>
+    <footer class="footer">
+      <div class="container footer-columns">
+        <div>
+            <h4>Get to Know Us</h4>
+            <a href="#">About</a><br>
+            <a href="#">Careers</a>
+        </div>
+        <div>
+            <h4>Make Money with Us</h4>
+            <a href="#">Sell on MyShop</a>
+        </div>
+        <div>
+            <h4>Customer Service</h4>
+            <a href="#">Contact</a>
+        </div>
+        <div>
+            <h4>Let Us Help You</h4>
+            <a href="#">Returns</a>
+        </div>
+      </div>
+    </footer>
+
+
+    <script src="js/main.js"></script>
+</body>
+</html>

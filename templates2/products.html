@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+
+    <style>
+        body { margin: 0; background-color: #f2e3c6; font-family: Arial; text-align: center; }
+
+
+         header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: teal;
+    padding: 15px 40px;
+    color: white;
+}
+.navbar {
+    background-color: teal;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo section left */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    margin-right: 10px;
+}
+
+.logo span {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.round-logo {
+    width: 100px;       /* Set your desired width */
+    height: 100px;      /* Set your desired height */
+    border-radius: 50%; /* Makes it perfectly round */
+    object-fit: cover;  /* Ensures the logo fills the circle without distortion */
+    border: 2px solid #000; /* Optional: adds a border around logo */
+}
+/* Menu links right */
+.menu a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+}
+        .navbar a { margin: 0 25px; text-decoration: none; color: #000; font-size: 18px; font-weight: bold; }
+        .products { display: flex; justify-content: center; gap: 30px; margin-top: 50px; }
+        .card { background: white; padding: 15px; border-radius: 8px; width: 200px; box-shadow: 0px 0px 6px rgba(0,0,0,0.3); }
+        button { margin-top: 10px; padding: 8px 20px; background: #000; color: #fff; border-radius: 5px; border: none; cursor: pointer; }
+        
+        .footer { margin-top: 200px; background:teal; color: #fff; padding: 15px; }
+    </style>
+
+</head>
+<body>
+<header>
+    <div class="logo"></div>
+
+    
+    <div class="search-container">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+</header>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="D:\e-commerce platform\project1\static\images\myshop logo2.png" alt="Logo" class="round-logo">
+        <!--<span>E-Commerce</span>-->
+    </div>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="login_signup.html">Login</a>
+        <a href="products.html">Products</a>
+        
+        <!--<a href="login.html">Login</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="signup.html">Signup</a>-->
+        
+        <a href="contact.html">Contact</a>
+    </div>
+</div>
+
+
+    <h2 style="margin-top: 25px;">Products</h2>
+
+    <div class="products">
+        <div class="card">
+            <h3>Product 1</h3>
+            <p>₹500</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Product 2</h3>
+            <p>₹700</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Product 3</h3>
+            <p>₹900</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="footer">
+         <p>Your trusted online shopping destination with fast delivery and secure payments.</p>
+
+        © 2025 E-Commerce Platform. All Rights Reserved.
+    </div>
+
+</body>
+</html>

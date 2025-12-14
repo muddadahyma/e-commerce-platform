@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0A3D62;
+            padding: 15px 40px;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        select {
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo img {
+    
+    width: 70px;
+    height: 70px;
+    margin-right: 10px;
+}
+
+.logo span {
+    
+    font-size: 22px;
+    font-weight: bold;
+}
+.round-logo {
+    width: 100px;       /* Set your desired width */
+    height: 100px;      /* Set your desired height */
+    border-radius: 50%; /* Makes it perfectly round */
+    object-fit: cover;  /* Ensures the logo fills the circle without distortion */
+    border: 2px solid #000; /* Optional: adds a border around logo */
+}
+
+        nav a {
+            color: white;
+            margin: 0 12px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+        }
+        nav a.active,
+        nav a:hover {
+            color: #FFD700;
+        }
+
+        /* Search */
+        .search-container {
+            display: flex;
+        }
+        .search-container input {
+            padding: 8px;
+            width: 230px;
+            border-radius: 4px 0 0 4px;
+            border: none;
+        }
+        .search-container button {
+            padding: 8px 12px;
+            border: none;
+            background: #FFD700;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+        }
+        .search-container button:hover {
+            background: #E6C200;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .dashboard h1 {
+            
+            color: #0A3D62;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard p {
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 80%;
+            margin: auto;
+        }
+
+        .card {
+            background: #0A3D62;
+            color: white;
+            padding: 35px 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .card:hover {
+            background: #074161;
+            transform: scale(1.07);
+        }
+
+        
+
+        .logout {
+            background: #B80000;
+            
+        }
+        .logout:hover {
+            background: #900000;
+        }
+
+        /* Footer */
+        .footer {
+            background:teal;
+            text-align: center;
+            color: white;
+            padding: 18px;
+            margin-top: 250px;
+            font-size: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+                width: 90%;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <!--<div class="logo">MyShop</div>-->
+    <div class="logo">
+        <img src="D:\e-commerce platform\project1\static\images\myshop logo2.png" alt="Logo" class="round-logo">
+        <!--<span>E-Commerce</span>-->
+    </div>
+    
+
+    <nav>
+        
+       <a href="index.html">Home</a>
+        <a href="login_signup.html">Login</a>
+        <!--<a href="login.html">Login</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="signup.html">Signup</a>-->
+        <a href="products.html">Products</a>
+         <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+</header>
+
+
+
+<!-- Dashboard Content  --comment -->
+<section class="dashboard">
+    <h2>Welcome, <span id="username"></span> 👋</h2>
+
+    <!--<p>Manage your activity and account settings from here.</p>-->
+
+    <div class="container">
+        <!-- Functional Dashboard Structure goes here -->
+        <label for="role">Select Role:</label>
+        <select id="role">
+           <!--<option value="">--Select Role--</option>-->
+            <option value="admin">Admin</option>
+            <option value="customer">Customer</option>
+            <option value="vendor">Vendor</option>
+            <option value="guest">Guest</option>
+        </select>
+
+        <h2>Dashboard Options</h2>
+        <ul id="dashboard-options">
+            <li>Select a role to see dashboard options.</li>
+        </ul>
+
+            
+            <!--<button onclick="window.location.href='logout.html'">Logout</button><br>
+            <button onclick="window.location.href='signout.html'">Sign Out</button>-->
+    </div>
+
+    
+
+    
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+    <p>Your trusted online shopping destination with fast delivery and secure payments.</p>
+
+    © 2025 E-Commerce Platform. All Rights Reserved.
+</footer>
+
+<script>
+    // JS to dynamically show role-based dashboard options
+    const dashboardOptions = {
+        admin: ["Manage Users", "Manage Products", "View Orders", "Reports & Analytics", "Settings"],
+        customer: ["My Orders", "Wishlist", "Profile Settings", "Notifications", "Help & Support", "Logout"],
+        vendor: ["Manage Products", "Orders for Vendor Products", "Inventory", "Sales Reports", "Profile Settings", "Logout"],
+        guest: ["Browse Products", "Register/Login", "View Promotions"]
+    };
+
+    const roleSelect = document.getElementById('role');
+    const optionsList = document.getElementById('dashboard-options');
+
+    roleSelect.addEventListener('change', function() {
+        const role = this.value;
+        optionsList.innerHTML = '';
+
+        if(role && dashboardOptions[role]){
+            dashboardOptions[role].forEach(option => {
+                const li = document.createElement('li');
+                li.textContent = option;
+                optionsList.appendChild(li);
+            });
+        } else {
+            const li = document.createElement('li');
+            li.textContent = 'Select a role to see dashboard options.';
+            optionsList.appendChild(li);
+        }
+    });
+
+    // Optional: Auto-select role from localStorage
+    const savedRole = localStorage.getItem('role');
+    if(savedRole){
+        roleSelect.value = savedRole;
+        roleSelect.dispatchEvent(new Event('change'));
+    }
+</script>
+
+
+
+
+
+
+</body>
+</html>

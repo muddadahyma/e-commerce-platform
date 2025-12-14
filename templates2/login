@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <script src="script.js"></script>
+
+    <script>
+        function login() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value.trim();
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Check match
+    let user = users.find(u =>
+        u.email.toLowerCase() === email.toLowerCase() &&
+        u.password === password
+    );
+
+    if (!user) {
+        alert("Invalid email or password!");
+        return;
+    }
+
+    localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("activeUser", JSON.stringify(user));
+    alert("Login successful!");
+    window.location.href = "dashboard.html";
+    }
+
+    function forgotPassword() {
+    let email = prompt("Enter your registered email:");
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let matchedUser = users.find(u => u.email === email);
+
+    if (!matchedUser) {
+        alert("Email not found!");
+        return;
+    }
+
+    let newPass = prompt("Enter new password:");
+    matchedUser.password = newPass;
+
+    // save updated users list
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Password reset successful! Login again.");
+}
+
+    </script>
+
+    <style>
+        body { margin: 0; background-color: #f2e3c6; font-family: Arial; text-align: center; }
+
+         header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #7EC8D6;
+    padding: 15px 40px;
+    color: white;
+}
+.navbar {
+    background-color: #7EC8D6;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo section left */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    margin-right: 10px;
+}
+
+.logo span {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Menu links right */
+.menu a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+        .navbar a { margin: 0 25px; text-decoration: none; color: #000; font-size: 18px; font-weight: bold; }
+        .container { margin-top: 50px; }
+        input { width: 250px; padding: 10px; margin: 8px; border-radius: 5px; border: 1px solid #999; }
+        button { padding: 10px 30px; background: #000; color: #fff; border-radius: 5px; border: none; cursor: pointer; }
+        .footer { margin-top: 200px; background: #000; color: #fff; padding: 15px; }
+    </style>
+
+</head>
+<body>
+    
+     <header>
+    <div class="logo"></div>
+
+    
+    <div class="search-container">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+</header>
+
+
+    <div class="navbar">
+    <div class="logo">
+        <img src="D:\e-commerce platform\project1\static\images\myshop1.png" alt="Logo">
+        <!--<span>E-Commerce</span>-->
+    </div>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="login_signup.html">Login</a>
+        <!--<a href="login.html">Login</a>
+        <a href="products.html">Products</a>
+        <a href="signup.html">Signup</a>-->
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</div>
+
+
+    <div class="container">
+        <h2>Login</h2>
+        <form>
+            <input type="email" id="loginEmail" placeholder="Email" required><br>
+            <input type="password" id="loginPassword" placeholder="Password" required><br>
+            <button type="button" onclick="login()">Login</button>
+        </form>
+    </div>
+
+    <div>
+        <p><a href="#" onclick="forgotPassword()">Forgot Password?</a></p>
+
+    </div>
+
+    <div class="footer">
+        <p>Your trusted online shopping destination with fast delivery and secure payments.</p>
+
+        © 2025 E-Commerce Platform. All Rights Reserved.
+    </div>
+
+   
+
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>E-Commerce Platform</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #f2e3c6;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background:teal;
+    padding: 15px 40px;
+    color: white;
+}
+
+        .navbar {
+    background-color: teal;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo section left */
+.logo {
+    
+    display: flex;
+    align-items: center;
+    
+}
+
+.logo img {
+    
+    width: 70px;
+    height: 70px;
+    margin-right: 10px;
+}
+
+.logo span {
+    
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.round-logo {
+    width: 100px;       /* Set your desired width */
+    height: 100px;      /* Set your desired height */
+    border-radius: 50%; /* Makes it perfectly round */
+    object-fit: cover;  /* Ensures the logo fills the circle without distortion */
+    border: 2px solid #000; /* Optional: adds a border around logo */
+}
+
+/* Menu links right */
+.menu a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+        .navbar a {
+            margin: 0 25px;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .search-container {
+    display: flex;
+}
+.search-container input {
+    padding: 8px;
+    width: 230px;
+    border-radius: 4px 0 0 4px;
+    border: none;
+}
+.search-container button {
+    padding: 8px 12px;
+    border: none;
+    background: #FFD700;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+}
+
+        .content {
+            margin-top: 30px;
+        }
+
+        .content h2 {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            margin-top: 400px;
+            background-color:teal;
+            color: white;
+            padding: 15px;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <header>
+    <div class="logo"></div>
+
+    
+    <div class="search-container">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+</header>
+
+    
+
+<div class="navbar">
+    <div class="logo">
+        <img src="D:\e-commerce platform\project1\static\images\myshop logo2.png" alt="Logo" class="round-logo">
+        <!--<span>E-Commerce</span>-->
+    </div>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="login_signup.html">Login</a>
+        <a href="products.html">Products</a>
+        <!--<a href="login.html">Login</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="signup.html">Signup</a>-->
+        
+        <a href="contact.html">Contact</a>
+    
+    </div>
+</div>
+
+    <div class="content">
+        <h2>Welcome to Our Myshop Store</h2>
+        <p>Shop quality products, fast delivery, and secure payments.</p>
+    </div>
+
+    <div class="footer">
+        <p>Your trusted online shopping destination with fast delivery and secure payments.</p>
+
+        © 2025 E-Commerce Platform. All Rights Reserved.
+    </div>
+
+</body>
+</html>

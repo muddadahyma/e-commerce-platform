@@ -1,0 +1,119 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9ff;
+}
+
+/* Search */
+.search-header {
+    display: flex;
+    padding: 12px;
+    gap: 10px;
+    background: #e7e4ff;
+}
+.search-header input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+.search-header .mic {
+    background: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+/* Top Menu */
+.top-menu {
+    display: flex;
+    overflow-x: auto;
+    padding: 12px;
+    background: white;
+    gap: 18px;
+    font-size: 14px;
+}
+.menu-item {
+    min-width: 90px;
+    text-align: center;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Banner */
+.banner {
+    background: linear-gradient(135deg, #cfe2ff, #ffd9ff);
+    padding: 18px;
+    text-align: center;
+}
+.banner h2 {
+    font-size: 20px;
+}
+.shop-btn {
+    margin-top: 10px;
+    background: black;
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 5px;
+}
+.banner-options {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+}
+.box {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    min-width: 130px;
+    font-size: 13px;
+}
+
+/* Offer Banner */
+.offer-banner {
+    text-align: center;
+    padding: 15px;
+}
+.offer-banner img {
+    width: 100%;
+    border-radius: 10px;
+}
+.offer-text {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* Sponsored */
+.products-sec {
+    text-align: center;
+    margin-top: 20px;
+}
+.products-sec .view {
+    color: purple;
+    font-weight: bold;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    border-top: 1px solid #ddd;
+}
+.bottom-nav a {
+    text-align: center;
+    font-size: 14px;
+    color: #444;
+}
+.bottom-nav .active {
+    color: purple;
+    font-weight: bold;
+}

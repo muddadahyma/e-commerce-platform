@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login / Signup</title>
+    <style>
+        body {
+            margin: 0;
+            background: url("bg.jpg") no-repeat center center/cover;
+            font-family: Arial;
+        }
+
+        .navbar {
+            background-color: teal;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+    
+    display: flex;
+    align-items: center;
+    
+}
+
+.logo img {
+    
+    width: 70px;
+    height: 70px;
+    margin-right: 10px;
+}
+
+.logo span {
+    
+    font-size: 22px;
+    font-weight: bold;
+}
+.round-logo {
+    width: 100px;       /* Set your desired width */
+    height: 100px;      /* Set your desired height */
+    border-radius: 50%; /* Makes it perfectly round */
+    object-fit: cover;  /* Ensures the logo fills the circle without distortion */
+    border: 2px solid #000; /* Optional: adds a border around logo */
+}
+        .menu a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 420px;
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 70px auto;
+            text-align: center;
+        }
+        input, select {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+        }
+        button {
+            width: 92%;
+            padding: 12px;
+            background: #e63946;
+            border: none;
+            border-radius: 6px;
+            margin-top: 10px;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        a { color: #00e5ff; cursor: pointer; }
+        .footer {
+            margin-top: 100px;
+            background-color:teal;
+            color: white;
+            padding: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+
+<div class="navbar">
+    <div class="logo">
+        <img src="D:\e-commerce platform\project1\static\images\myshop logo2.png" alt="Logo" class="round-logo">
+        <!--<span>E-Commerce</span>-->
+    </div>
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="login_signup.html">Login</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</div>
+
+<!-- SIGNUP FORM -->
+<div class="container" id="signupForm">
+    <h2>Create Account</h2>
+    <input type="text" id="signupUsername" placeholder="Enter Username">
+    <input type="email" id="signupEmail" placeholder="Enter Email">
+
+    <select id="signupRole">
+        <option>Customer</option>
+        <option>Admin</option>
+        <option>Guest</option>
+    </select>
+
+    <input type="password" id="signupPassword" placeholder="Create Password">
+    <input type="password" id="signupConfirm" placeholder="Confirm Password">
+    <button id="signupBtn">Signup</button>
+
+
+    <p>Already have an account? <a onclick="showLogin()">Login here</a></p>
+</div>
+
+<!-- LOGIN FORM -->
+<div class="container" id="loginForm" style="display:none;">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Enter Email">
+    <select id="loginRole">
+        <option>Customer</option>
+        <option>Admin</option>
+        <option>Guest</option>
+    </select>
+    <input type="password" id="loginPassword" placeholder="Enter Password">
+    <button id="loginBtn">Login</button>
+
+
+    <p>Don't have an account? <a onclick="showSignup()">Create here</a></p>
+</div>
+
+<div class="footer">
+        <p>Your trusted online shopping destination with fast delivery and secure payments.</p>
+
+        © 2025 E-Commerce Platform. All Rights Reserved.
+    </div>
+
+
+<script>
+// Toggle Forms
+function showLogin() {
+    document.getElementById("signupForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+}
+function showSignup() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+}
+
+// SIGNUP
+document.getElementById("signupBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    let email = document.getElementById("signupEmail").value;
+    let pass = document.getElementById("signupPassword").value;
+    let confirm = document.getElementById("signupConfirm").value;
+    let role = document.getElementById("signupRole").value;
+
+    if (pass !== confirm) {
+        alert("Passwords do not match");
+        return;
+    }
+
+    localStorage.setItem("signupEmail", email);
+    localStorage.setItem("signupPassword", pass);
+    localStorage.setItem("signupRole", role);
+
+    alert("Signup Successful — Login Now");
+    showLogin();
+});
+
+// LOGIN
+document.getElementById("loginBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+    let role = document.getElementById("loginRole").value;
+
+    let savedEmail = localStorage.getItem("signupEmail");
+    let savedPass = localStorage.getItem("signupPassword");
+    let savedRole = localStorage.getItem("signupRole");
+
+    if (email === savedEmail && password === savedPass && role === savedRole) {
+        localStorage.setItem("loggedUser", email);
+        localStorage.setItem("role", role);
+        location.href = "dashboard.html"; // Redirect after login
+    } else {
+        alert("Invalid Email / Password / Role");
+    }
+});
+</script>
+
+
+
+
+</body>
+</html>
